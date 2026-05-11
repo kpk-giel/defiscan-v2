@@ -1,0 +1,69 @@
+{
+  "resources": [
+    {
+      "type": "website",
+      "url": "https://kpk.io",
+      "label": "KPK"
+    },
+    {
+      "type": "frontend",
+      "url": "https://app.morpho.org/ethereum/vault/0x4Ef53d2cAa51C447fdFEEedee8F07FD1962C9ee6/kpk-usdc-prime-v2",
+      "frontendSubtype": "third-party",
+      "label": "Morpho App"
+    },
+    {
+      "type": "frontend",
+      "url": "https://fallback.morpho.org",
+      "frontendSubtype": "third-party",
+      "label": "Morpho Fallback"
+    },
+    {
+      "type": "frontend",
+      "url": "https://github.com/morpho-org/morpho-lite-apps",
+      "frontendSubtype": "self-hosted",
+      "label": "Morpho Lite Apps"
+    },
+    {
+      "type": "docs",
+      "url": "https://docs.kpk.io/vaults/vaults/morpho/ethereum/usdc-prime",
+      "label": "KPK USDC Prime Handbook"
+    },
+    {
+      "type": "docs",
+      "url": "https://docs.morpho.org",
+      "label": "Morpho Docs"
+    },
+    {
+      "type": "github",
+      "url": "https://github.com/karpatkey",
+      "label": "KPK GitHub"
+    },
+    {
+      "type": "github",
+      "url": "https://github.com/morpho-org/morpho-blue",
+      "label": "Morpho Blue Contracts"
+    },
+    {
+      "type": "license",
+      "url": "https://github.com/morpho-org/morpho-blue/blob/main/LICENSE",
+      "label": "BUSL-1.1",
+      "licenseScope": "Morpho Contracts"
+    }
+  ],
+  "audits": [
+    {
+      "url": "https://github.com/morpho-org/morpho-blue/tree/main/audits",
+      "author": "Morpho Audit Bundle",
+      "date": "2024-01",
+      "scope": "Morpho Blue + MetaMorpho (multiple firms: Spearbit, OpenZeppelin, ChainSecurity, Cantina, Trail of Bits)"
+    },
+    {
+      "url": "https://immunefi.com/bug-bounty/morpho/",
+      "author": "Immunefi",
+      "date": "2024-01",
+      "scope": "Morpho Bug Bounty Program",
+      "bounty": 1500000
+    }
+  ],
+  "lastModified": "2026-05-11T00:00:00.000Z"
+}

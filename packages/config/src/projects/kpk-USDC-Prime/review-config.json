@@ -1,0 +1,63 @@
+{
+  "version": "1.0",
+  "lastModified": "2026-05-11T00:00:00.000Z",
+  "protocolSlug": "kpk-USDC-Prime",
+  "protocolName": "kpk USDC Prime",
+  "tokenName": "kpk_USDC_Primev2",
+  "chain": "Ethereum",
+  "projectType": "yield",
+  "description": "kpk USDC Prime is a Morpho v2 ERC-4626 vault curated by KPK Digital Assets Inc. The vault supplies USDC into approved Morpho v1 markets via the Markets V1 Adapter, allocating across blue-chip collateral exposures (WBTC, wstETH, cbBTC, rETH, OETH) at 86% LLTV. Allocations follow KPK's Risk Framework with per-market caps and a target of 75-100% withdrawable liquidity. The vault is operated as a single 2-of-4 Curator/Allocator Safe with a Permissions Layer scoping which transactions automated agents can execute; sensitive role and parameter changes flow through Morpho v2's timelock. Performance fee is currently 0%.",
+  "admins": {
+    "eth:0xf8182E5827c06a47A985eC565A3bcd56437a97bE": {
+      "name": "kpk Curator/Allocator Safe (2/4)",
+      "description": "Holds the vault's Curator and Allocator roles. Day-to-day allocation and reallocation across approved Morpho markets is executed by automated KPK agents under the Permissions Layer, which scopes the multisig to a whitelist of pre-approved transactions and parameter ranges. Sensitive changes (adding markets, raising caps, changing roles) execute via the Safe under Morpho v2's timelock."
+    }
+  },
+  "dependencies": {
+    "eth:0x1d511811ACA9d8817a3e50F29CadFf6243A02902": {
+      "name": "Morpho Markets V1 Adapter",
+      "description": "Morpho v2 adapter that routes this vault's USDC deposits directly into individual Morpho v1 markets, bypassing any intermediate v1 MetaMorpho vault. All capital flowing in or out of the vault transits this contract."
+    },
+    "eth:0xBBBBBbbBBb9cC5e90e3b3Af64bdAF62C37EEFFCb": {
+      "name": "Morpho Blue",
+      "description": "The immutable Morpho v1 lending protocol where vault deposits are allocated as supply positions. All USDC capital allocated by the adapter sits inside Morpho Blue markets and is exposed to its accounting, liquidation, and oracle-consumption logic."
+    }
+  },
+  "funds": {
+    "eth:0x4Ef53d2cAa51C447fdFEEedee8F07FD1962C9ee6": {
+      "name": "kpk USDC Prime Vault (USDC)",
+      "description": "The Morpho v2 vault contract. Holds depositor USDC and supplies it into selected Morpho v1 markets via the Markets V1 Adapter. Yield accrues from borrower interest in the underlying markets, plus any MORPHO incentives."
+    }
+  },
+  "sections": {
+    "codeAndAudits": {
+      "title": "Code & Audits",
+      "description": "Smart contract analysis and audit history",
+      "subsections": [
+        {
+          "title": "Contracts",
+          "content": [
+            {
+              "type": "dataTable",
+              "dataSource": "project.contracts",
+              "columns": [
+                { "field": "name", "header": "Name" },
+                { "field": "address", "header": "Address", "format": "address" },
+                { "field": "proxyType", "header": "Proxy Type", "format": "badge" }
+              ],
+              "filters": { "excludeExternal": true }
+            }
+          ]
+        },
+        {
+          "title": "Audits",
+          "content": [
+            { "type": "text", "content": "" }
+          ]
+        }
+      ]
+    }
+  },
+  "dataKeys": {},
+  "publishedAt": "2026-05-11T00:00:00.000Z"
+}

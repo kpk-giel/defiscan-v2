@@ -1,0 +1,37 @@
+// kpk USDC Prime — Morpho v2 vault (ERC-4626) curated by KPK Digital Assets Inc.
+//
+// IMPORTANT: This vault runs on Morpho v2, which introduces new primitives not yet
+// modelled in defiscan handlers (Markets V1 Adapter, idle liquidity, forceDeallocate
+// penalty, adapter-scoped role hierarchy). The MetaMorpho v1 field handlers used by
+// Gauntlet-USDC-Prime and Steakhouse-Prime-USDC (morphoMarkets, supplyQueue array,
+// metaMorphoCap) do not apply here. This config seeds discovery only — a follow-up
+// is needed once Morpho v2 handlers exist upstream.
+//
+// Key contracts (per docs.kpk.io):
+//   Vault (kpk_USDC_Primev2):  eth:0x4Ef53d2cAa51C447fdFEEedee8F07FD1962C9ee6
+//   Markets V1 Adapter:        eth:0x1d511811ACA9d8817a3e50F29CadFf6243A02902
+//   Curator/Allocator Safe:    eth:0xf8182E5827c06a47A985eC565A3bcd56437a97bE (2/4)
+{
+  "$schema": "../../../../discovery/schemas/config.v2.schema.json",
+  "name": "kpk-USDC-Prime",
+  "import": ["../globalConfig.jsonc"],
+  "initialAddresses": ["eth:0x4Ef53d2cAa51C447fdFEEedee8F07FD1962C9ee6"],
+  "maxAddresses": 100,
+  "maxDepth": 5,
+  "overrides": {
+    "eth:0xA0b86991c6218b36c1d19D4a2e9Eb0cE3606eB48": {
+      "ignoreDiscovery": true
+    },
+    "eth:0x4Ef53d2cAa51C447fdFEEedee8F07FD1962C9ee6": {
+      "ignoreMethods": [
+        "convertToShares",
+        "convertToAssets",
+        "previewDeposit",
+        "previewMint",
+        "previewRedeem",
+        "previewWithdraw"
+      ],
+      "ignoreInWatchMode": ["totalAssets", "totalSupply", "lastTotalAssets"]
+    }
+  }
+}
